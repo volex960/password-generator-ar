@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد كلمات سر قوية — VIZORA</title>
+<meta name="description" content="ولّد كلمة سر قوية في المتصفح: تختار الطول والحروف والأرقام والرموز، وتشوف قوتها بالتقدير. مفيش سيرفر ومفيش تسجيل.">
+<style>
+:root{--bg:#f2f6f4;--card:#fff;--ink:#12211d;--muted:#5c6f68;--line:#dfe8e4;--accent:#0f7b6c;--soft:#e8f4f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:680px;margin:0 auto;padding:16px 12px 40px}
+h1{font-size:1.3rem;margin:0 0 4px}
+header p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.15rem;direction:ltr;text-align:left;word-break:break-all;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:56px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;background:var(--accent);color:#fff;min-height:44px}
+button.ghost{background:var(--soft);color:var(--accent)}
+button.mini{padding:7px 11px;min-height:36px;font-size:.82rem}
+input[type=number]{width:90px;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit}
+input[type=range]{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.chk{display:flex;align-items:center;gap:7px;font-size:.9rem;color:var(--ink);background:#fafcfb;border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-height:44px}
+.meter{height:9px;border-radius:6px;background:#e6ecea;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;transition:width .25s}
+.s-weak{background:#d64545}.s-ok{background:#d8a13a}.s-good{background:#4f9d69}.s-strong{background:var(--accent)}
+.meta{font-size:.85rem;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.list{list-style:none;padding:0;margin:8px 0 0}
+.list li{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fafcfb;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:center;word-break:break-all;font-size:.92rem}
+.note{color:var(--muted);font-size:.78rem;margin:10px 0 0}
+.ad-slot{min-height:0}
+@media(max-width:520px){.row{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-cms="title">مولّد كلمات سر قوية</h1>
+    <p data-cms="subtitle">كلمة السر بتتولد على جهازك — مفيش سيرفر بيشوفها ومفيش تسجيل.</p>
+  </header>
+  <div class="ad-slot" data-slot="top"></div>
+
+  <div class="card">
+    <div class="out" id="out">—</div>
+    <div class="meter"><i id="bar"></i></div>
+    <div class="meta"><span id="bits">—</span><span id="lbl">—</span></div>
+    <div class="row">
+      <button id="gen">ولّد كلمة سر</button>
+      <button id="copy" class="ghost">نسخ</button>
+      <button id="bulk" class="ghost">٥ كلمات مرة واحدة</button>
+    </div>
+    <ul class="list" id="list" hidden></ul>
+  </div>
+
+  <div class="card">
+    <label for="len">الطول: <b id="lenv">16</b> حرف</label>
+    <input type="range" id="len" min="8" max="40" value="16">
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="lower" checked> حروف صغيرة</label>
+      <label class="chk"><input type="checkbox" id="upper" checked> حروف كبيرة</label>
+      <label class="chk"><input type="checkbox" id="digits" checked> أرقام</label>
+      <label class="chk"><input type="checkbox" id="symbols" checked> رموز (!@#$)</label>
+      <label class="chk"><input type="checkbox" id="noLookalike"> من غير حروف متشابهة (0O1lI)</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1rem;margin:0 0 6px">إزاي تستخدمها صح</h2>
+    <ul style="margin:0;padding-inline-start:20px;font-size:.9rem;color:var(--muted)">
+      <li>كلمة سر لكل حساب — متكررهاش في حسابين.</li>
+      <li>١٦ حرف ورموز وأرقام = أقوى من كلمة سهلة طويلة.</li>
+      <li>احفظها في مدير كلمات سر أو في مكان آمن، مش في ملاحظة على الموبايل.</li>
+      <li>لو الحساب فيه تحقق بخطوتين، فعّله — بيحمي حتى لو كلمة السر اتكشفت.</li>
+    </ul>
+    <p class="note" data-cms="note">الأداة بتشتغل بالكامل في المتصفح (crypto.getRandomValues)، ومفيش أي بيانات بتتبعت لأي مكان.</p>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+</div>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
